@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Fantastic FJ | Magic Shows</title>
+  <meta name="description" content="The Fantastic FJ: amazing magic shows full of cards, coins, and surprises.">
+  <meta property="og:title" content="The Fantastic FJ">
+  <meta property="og:description" content="Amazing magic shows full of cards, coins, and surprises.">
+  <meta property="og:image" content="https://thefantasticfj.com/media/logo.png">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f1a33">
+  <link rel="icon" href="/media/logo.png">
+  <style>
+    :root {
+      --navy: #0f1a33;
+      --navy-2: #172648;
+      --gold: #f2c14e;
+      --red: #d63a3a;
+      --sky: #8fd3ff;
+      --text: #f4f6fb;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 20%, #1f3a6e 0%, transparent 60%),
+        var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    header { padding: 2rem 1rem 0.5rem; }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      letter-spacing: 0.02em;
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(242, 193, 78, 0.45);
+    }
+    .tagline { margin: 0.5rem 0 0; color: var(--sky); font-size: 1.1rem; }
+    main {
+      width: 100%;
+      max-width: 960px;
+      padding: 1.5rem 1rem 2rem;
+      flex: 1;
+    }
+    .stage {
+      margin: 0 auto;
+      width: min(100%, 420px);
+      border-radius: 18px;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--gold), var(--red), var(--gold));
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 40px rgba(143, 211, 255, 0.2);
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 13px;
+      background: #000;
+    }
+    .cta { margin-top: 1.75rem; font-size: 1.05rem; line-height: 1.6; }
+    .cta strong { color: var(--gold); }
+    footer {
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: rgba(244, 246, 251, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Fantastic FJ</h1>
+    <p class="tagline">Cards, coins, rabbits, and a whole lot of wow.</p>
+  </header>
+
+  <main>
+    <div class="stage">
+      <video controls playsinline preload="metadata" poster="/media/poster.jpg">
+        <source src="/media/intro.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="/media/intro.mp4">Download the intro</a>.
+      </video>
+    </div>
+
+    <p class="cta">Get ready for <strong>The Fantastic FJ</strong>!<br>
+      Show dates and booking info coming soon.</p>
+  </main>
+
+  <footer>&copy; <span id="y">2026</span> The Fantastic FJ</footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
