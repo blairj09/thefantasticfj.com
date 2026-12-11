@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos | The Fantastic FJ</title>
+  <meta name="description" content="Watch magic shows and tricks by The Fantastic FJ.">
+  <meta property="og:title" content="Videos | The Fantastic FJ">
+  <meta property="og:image" content="https://thefantasticfj.com/media/logo.png">
+  <meta name="theme-color" content="#0f1a33">
+  <link rel="icon" href="/media/logo.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="/">🎩 Home</a>
+    <a href="/videos.html" aria-current="page">🎬 Videos</a>
+    <a href="/contact.html">✉️ Book FJ</a>
+  </nav>
+
+  <header class="hero">
+    <h1>🎬 Magic Videos</h1>
+    <p class="tagline">Grab some popcorn and watch the magic happen.</p>
+  </header>
+
+  <main>
+    <!--
+      HOW TO ADD A NEW VIDEO
+      1. Upload the video to YouTube (Unlisted is fine) or Vimeo.
+      2. Copy one of the blocks below and paste it at the TOP of the list,
+         so the newest video comes first.
+      3. Change the title, the words, and the video address.
+
+      YouTube block (use the part after "watch?v=" as VIDEO_ID):
+
+      <div class="video-item">
+        <div class="stage wide">
+          <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+            title="VIDEO TITLE" loading="lazy" allowfullscreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+        <h3>VIDEO TITLE</h3>
+        <p>A sentence about the video.</p>
+      </div>
+
+      Vimeo block (use the number at the end of the Vimeo address as VIDEO_ID):
+
+      <div class="video-item">
+        <div class="stage wide">
+          <iframe src="https://player.vimeo.com/video/VIDEO_ID?dnt=1"
+            title="VIDEO TITLE" loading="lazy" allowfullscreen
+            allow="autoplay; fullscreen; picture-in-picture"></iframe>
+        </div>
+        <h3>VIDEO TITLE</h3>
+        <p>A sentence about the video.</p>
+      </div>
+
+      Tall phone video? Take out the word "wide" so it shows tall.
+    -->
+
+    <div class="video-item">
+      <div class="stage">
+        <video controls playsinline preload="metadata" poster="/media/poster.jpg">
+          <source src="/media/intro.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="/media/intro.mp4">Download the intro</a>.
+        </video>
+      </div>
+      <h3>Meet The Fantastic FJ</h3>
+      <p>The official intro. Get ready for some magic!</p>
+    </div>
+
+    <section class="card">
+      <h2>More magic coming soon!</h2>
+      <p>New videos get added after every show. Check back soon.</p>
+    </section>
+  </main>
+
+  <footer>&copy; <span class="year">2026</span> The Fantastic FJ</footer>
+  <script src="/js/magic.js"></script>
+</body>
+</html>

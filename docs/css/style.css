@@ -1,0 +1,210 @@
+/*
+  The Fantastic FJ: shared styles for every page.
+  Want new colors? Change the values in :root and the whole site updates.
+*/
+:root {
+  --navy: #0f1a33;
+  --navy-2: #172648;
+  --gold: #f2c14e;
+  --red: #d63a3a;
+  --sky: #8fd3ff;
+  --text: #f4f6fb;
+  --muted: rgba(244, 246, 251, 0.7);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 0%, #1f3a6e 0%, transparent 60%),
+    var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+a { color: var(--sky); }
+a:hover { color: var(--gold); }
+
+/* ---------- Top menu ---------- */
+.site-nav {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 2px solid rgba(242, 193, 78, 0.35);
+}
+.site-nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.site-nav a:hover { background: rgba(242, 193, 78, 0.15); color: var(--gold); transform: translateY(-2px); }
+.site-nav a[aria-current="page"] { background: var(--gold); color: var(--navy); }
+
+/* ---------- Headings ---------- */
+header.hero { text-align: center; padding: 2rem 1rem 0.5rem; }
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  text-shadow: 0 0 18px rgba(242, 193, 78, 0.45);
+}
+h2 { font-size: clamp(1.5rem, 5vw, 2rem); margin: 0 0 0.75rem; }
+.tagline { margin: 0.5rem 0 0; color: var(--sky); font-size: 1.15rem; }
+
+main {
+  width: 100%;
+  max-width: 960px;
+  padding: 1.5rem 1rem 2rem;
+  flex: 1;
+}
+
+section { margin: 2.5rem 0; text-align: center; }
+
+/* ---------- Video frames ---------- */
+.stage {
+  margin: 0 auto;
+  width: min(100%, 420px);
+  border-radius: 18px;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--gold), var(--red), var(--gold));
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 40px rgba(143, 211, 255, 0.2);
+}
+.stage.wide { width: min(100%, 720px); }
+.stage video,
+.stage iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 13px;
+  background: #000;
+}
+.stage video { aspect-ratio: 9 / 16; }          /* tall phone videos */
+.stage.wide video,
+.stage iframe { aspect-ratio: 16 / 9; }         /* wide YouTube/Vimeo videos */
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--navy-2);
+  border: 2px solid rgba(242, 193, 78, 0.3);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.tricks { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.tricks li {
+  background: var(--navy-2);
+  border: 2px solid rgba(143, 211, 255, 0.3);
+  border-radius: 14px;
+  padding: 1rem;
+  font-weight: 600;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.tricks li:hover { transform: rotate(-2deg) scale(1.04); border-color: var(--gold); }
+.tricks .emoji { font-size: 2rem; display: block; }
+
+.video-item { margin-bottom: 3rem; }
+.video-item h3 { color: var(--sky); margin: 1rem 0 0.25rem; }
+.video-item p { margin: 0; color: var(--muted); }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  margin: 0.4rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  border: 0;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--gold);
+  box-shadow: 0 4px 0 #b98c22;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.button:hover { color: var(--navy); transform: translateY(-3px); box-shadow: 0 7px 0 #b98c22; }
+.button:active { transform: translateY(2px); box-shadow: 0 2px 0 #b98c22; }
+.button.red { background: var(--red); color: var(--text); box-shadow: 0 4px 0 #8f2222; }
+.button.red:hover { color: var(--text); box-shadow: 0 7px 0 #8f2222; }
+
+/* ---------- Logo ---------- */
+.logo {
+  display: block;
+  margin: 0 auto;
+  width: min(70%, 260px);
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+/* ---------- Magic trick box (home page) ---------- */
+.trick-box { max-width: 520px; margin: 0 auto; }
+.mind-cards { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0; }
+.mind-cards span {
+  width: 64px; height: 92px;
+  display: grid; place-items: center;
+  font-size: 1.6rem; font-weight: 800;
+  color: #111; background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.mind-cards span.red-suit { color: var(--red); }
+.reveal { min-height: 1.6em; font-weight: 700; color: var(--gold); }
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 1.25rem;
+  font-size: 0.85rem;
+  color: rgba(244, 246, 251, 0.6);
+  text-align: center;
+}
+
+/* ---------- Sparkles (made by js/magic.js) ---------- */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.2rem;
+  animation: sparkle 0.9s ease-out forwards;
+  z-index: 10;
+}
+@keyframes sparkle {
+  from { opacity: 1; transform: translate(0, 0) scale(1); }
+  to   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo { animation: none; }
+  .sparkle { display: none; }
+}
