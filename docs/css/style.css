@@ -208,3 +208,11 @@ footer {
   .logo { animation: none; }
   .sparkle { display: none; }
 }
+
+/* ---------- "Made by" credit in the footer ---------- */
+footer p { margin: 0.25rem 0; }
+.made-by { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; background: #e8ed62; color: #24251f; font-weight: 600; font-size: 14px; text-decoration: none; border-radius: 0; transition: background .18s ease; }
+.made-by:hover { background: #d5db50; color: #24251f; }
+.made-by:focus-visible { outline: 3px solid #e8ed62; outline-offset: 3px; }
+.made-by-mark { width: 22px; height: 24px; flex-shrink: 0; background: currentColor;
+  -webkit-mask: url(/media/james-blair-mark.svg) center / contain no-repeat; mask: url(/media/james-blair-mark.svg) center / contain no-repeat; }
